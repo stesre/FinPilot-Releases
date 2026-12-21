@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download FinPilot, a Windows player for your Jellyfin library with controller navigation and bundled MPV.">
+  <meta name="theme-color" content="#0d1512">
+  <title>FinPilot for Windows</title>
+  <link rel="icon" href="assets/fp.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="releases.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./">
+        <img src="assets/fp.png" width="36" height="36" alt="">
+        FinPilot
+      </a>
+      <nav aria-label="On this page">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#release-notes">Release notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Your Jellyfin library <span>on Windows.</span></h1>
+        <p>Browse films and series with a controller, resume where you left off, and play with MPV built in.</p>
+        <a class="download" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/latest">
+          <span class="download-icon" aria-hidden="true"></span>
+          Download for Windows
+        </a>
+        <p class="file-info" id="file-info">Windows x64 · ZIP</p>
+        <p class="install">Extract the ZIP and run <code>FinPilot.exe</code>.</p>
+      </div>
+      <figure class="hero-shot">
+        <a href="assets/library.png">
+          <img src="assets/library.png" width="1280" height="800" fetchpriority="high"
+               alt="FinPilot home screen with a featured film and a Continue watching row">
+        </a>
+      </figure>
+    </section>
+
+    <section id="screenshots" class="section" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title">Screenshots</h2>
+      <div class="gallery">
+        <figure>
+          <a href="assets/episodes.png">
+            <img src="assets/episodes.png" width="1280" height="800" loading="lazy"
+                 alt="Episode details, season buttons, and a list of episodes with watch progress">
+          </a>
+          <figcaption>Seasons and episodes</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/player.png">
+            <img src="assets/player.png" width="960" height="540" loading="lazy"
+                 alt="MPV playback with the episode details and playback controls visible while paused">
+          </a>
+          <figcaption>In-player controls</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="release-notes" class="section releases" aria-labelledby="releases-title">
+      <div class="section-head">
+        <h2 id="releases-title">Release notes</h2>
+        <a href="https://github.com/stesre/FinPilot-Releases/releases">All releases <span aria-hidden="true">↗</span></a>
+      </div>
+      <article class="notes">
+        <div class="version">
+          <h3 id="version">v0.3.2</h3>
+          <time id="published"></time>
+        </div>
+        <div id="notes">
+          <ul>
+            <li>The Windows ZIP is available to download without signing in to GitHub.</li>
+            <li>FinPilot can now check for, download, and install stable updates without a GitHub token.</li>
+            <li>Automatic updates wait until playback has finished and FinPilot is idle.</li>
+          </ul>
+        </div>
+        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.3.2">View on GitHub <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
