@@ -18,6 +18,7 @@
         FinPilot
       </a>
       <nav aria-label="On this page">
+        <a href="#features">Features</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#release-notes">Release notes</a>
       </nav>
@@ -44,10 +45,42 @@
       </figure>
     </section>
 
+    <section id="features" class="section" aria-labelledby="features-title">
+      <h2 id="features-title">Playback you can control from the couch</h2>
+      <div class="features">
+        <article>
+          <h3>Pick a version</h3>
+          <p>Choose a 4K copy, a 1080p copy, or a different cut from a film’s details when Jellyfin has multiple versions.</p>
+        </article>
+        <article>
+          <h3>Jump to a chapter</h3>
+          <p>See chapter markers on the player timeline and use the gamepad to select a scene by name and start time.</p>
+        </article>
+        <article>
+          <h3>Skip on your terms</h3>
+          <p>Auto-skip intros, keep recaps, and choose how to handle credits and other segments supplied by Jellyfin.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="screenshots" class="section" aria-labelledby="screenshots-title">
       <h2 id="screenshots-title">Screenshots</h2>
-      <p class="gallery-note">Captured in the current development build using the offline demo library.</p>
+      <p class="gallery-note">Captured in FinPilot using demo titles and sample playback metadata.</p>
       <div class="gallery">
+        <figure>
+          <a href="assets/play-version.png">
+            <img src="assets/play-version.png" width="1280" height="800" loading="lazy"
+                 alt="Film version picker with a 4K director’s cut and 1080p and 720p theatrical cuts">
+          </a>
+          <figcaption>Choose a resolution or cut</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/skip-segments.png">
+            <img src="assets/skip-segments.png" width="1280" height="800" loading="lazy"
+                 alt="Skip settings with intros set to Auto-skip, recaps and credits set to Ask, and previews and commercials set to Off">
+          </a>
+          <figcaption>Set skip preferences for each segment</figcaption>
+        </figure>
         <figure>
           <a href="assets/episodes.png">
             <img src="assets/episodes.png" width="1280" height="800" loading="lazy"
@@ -86,19 +119,17 @@
       </div>
       <article class="notes">
         <div class="version">
-          <h3 id="version">v0.3.5</h3>
+          <h3 id="version">v0.3.8</h3>
           <time id="published" datetime="2026-12-22">December 22, 2026</time>
         </div>
         <div id="notes">
           <ul>
-            <li><strong>Wider controller support.</strong> FinPilot detects more gamepads over USB, Bluetooth, and wireless receivers. The familiar button positions work across browsing and playback.</li>
-            <li><strong>Trailers play inside FinPilot.</strong> Preview can play local Jellyfin trailers and supported YouTube or Vimeo links in MPV. If Jellyfin has no trailer, you can paste a video link.</li>
-            <li><strong>Episodes stay in the same MPV window.</strong> Autoplay and manual episode switches keep the bundled player open.</li>
-            <li><strong>Easier episode management.</strong> Mark individual episodes or whole seasons as watched or unwatched, and use the episode menu for restart and queue actions.</li>
-            <li><strong>Cleaner Home and Settings.</strong> Recently Added shows one card per series, the featured reel uses title logos when available, and Settings shows the client version.</li>
+            <li><strong>Play version.</strong> Select a different resolution or cut of a film with your gamepad when Jellyfin offers multiple sources.</li>
+            <li><strong>Chapter navigation.</strong> See chapter starts on the MPV timeline and choose a named chapter from the player controls.</li>
+            <li><strong>Segment preferences.</strong> Set Ask, Auto-skip, or Off independently for intros, recaps, credits, previews, commercials, and other Jellyfin segments.</li>
           </ul>
         </div>
-        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.3.5">View on GitHub <span aria-hidden="true">↗</span></a>
+        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.3.8">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
     </section>
   </main>
