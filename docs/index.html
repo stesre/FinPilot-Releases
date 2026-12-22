@@ -28,7 +28,7 @@
     <section class="hero" aria-labelledby="title">
       <div class="intro">
         <h1 id="title">Your Jellyfin library <span>on Windows.</span></h1>
-        <p>FinPilot is a lightweight native alternative to Jellyfin Web, designed for quick browsing on Windows. Use an Xbox-compatible gamepad to navigate your library and control playback. The layout adapts from compact windows to fullscreen.</p>
+        <p>FinPilot is a lightweight native alternative to Jellyfin Web for Windows. Browse your library, resume a title or control MPV with a gamepad. The layout adapts from compact windows to fullscreen.</p>
         <a class="download" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/latest">
           <span class="download-icon" aria-hidden="true"></span>
           Download for Windows
@@ -46,20 +46,35 @@
 
     <section id="screenshots" class="section" aria-labelledby="screenshots-title">
       <h2 id="screenshots-title">Screenshots</h2>
+      <p class="gallery-note">Captured in the current development build using the offline demo library.</p>
       <div class="gallery">
         <figure>
           <a href="assets/episodes.png">
             <img src="assets/episodes.png" width="1280" height="800" loading="lazy"
-                 alt="Episode details, season buttons, and a list of episodes with watch progress">
+                 alt="Season selector and episode list with a menu for watched status, start over and queue actions">
           </a>
-          <figcaption>Seasons and episodes</figcaption>
+          <figcaption>Episode actions at a glance</figcaption>
         </figure>
         <figure>
-          <a href="assets/player.png">
-            <img src="assets/player.png" width="960" height="540" loading="lazy"
-                 alt="MPV playback with the episode details and playback controls visible while paused">
+          <a href="assets/player-episodes.png">
+            <img src="assets/player-episodes.png" width="960" height="540" loading="lazy"
+                 alt="MPV episode browser over the video with season navigation and watched and now playing indicators">
           </a>
-          <figcaption>In-player controls</figcaption>
+          <figcaption>Browse seasons during playback</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/continue-watching.png">
+            <img src="assets/continue-watching.png" width="1280" height="800" loading="lazy"
+                 alt="Continue Watching quick actions for resuming, starting over, viewing episodes or hiding a title">
+          </a>
+          <figcaption>Manage Continue Watching</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/settings.png">
+            <img src="assets/settings.png" width="1280" height="800" loading="lazy"
+                 alt="FinPilot settings with the client version and controls for appearance, gamepad, autoplay and software updates">
+          </a>
+          <figcaption>Appearance, gamepad and playback settings</figcaption>
         </figure>
       </div>
     </section>
@@ -71,17 +86,17 @@
       </div>
       <article class="notes">
         <div class="version">
-          <h3 id="version">v0.3.2</h3>
-          <time id="published"></time>
+          <h3 id="version">v0.3.4</h3>
+          <time id="published" datetime="2026-12-22">December 22, 2026</time>
         </div>
         <div id="notes">
           <ul>
-            <li>The Windows ZIP is available to download without signing in to GitHub.</li>
-            <li>FinPilot can now check for, download, and install stable updates without a GitHub token.</li>
-            <li>Automatic updates wait until playback has finished and FinPilot is idle.</li>
+            <li>Home picks up newly added Jellyfin titles in the featured reel.</li>
+            <li>The Details page keeps secondary actions in a More menu.</li>
+            <li>The player’s episode browser shows season navigation, watch status and progress.</li>
           </ul>
         </div>
-        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.3.2">View on GitHub <span aria-hidden="true">↗</span></a>
+        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.3.4">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
     </section>
   </main>
