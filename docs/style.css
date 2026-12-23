@@ -98,6 +98,7 @@ h2 { margin-bottom: 20px; font-size: clamp(1.65rem, 3.2vw, 2.25rem); line-height
 .features p { color: var(--muted); font-size: .94rem; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .gallery-note { color: var(--muted); margin: -4px 0 18px; }
+#release-screenshots { margin-bottom: 28px; }
 .gallery img { aspect-ratio: 16 / 10; object-fit: contain; }
 .gallery figcaption { padding: 10px 11px 5px; font-size: .94rem; font-weight: 650; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 22px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -109,7 +110,7 @@ h2 { margin-bottom: 20px; font-size: clamp(1.65rem, 3.2vw, 2.25rem); line-height
 .version time { font-size: .88rem; color: var(--muted); }
 .notes ul { margin: .7rem 0 1rem; padding-left: 1.3rem; }
 .notes li + li { margin-top: .33rem; }
-.release-body { margin: .7rem 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#notes h4 { margin: 1rem 0 .4rem; }
 .releases { margin-bottom: 32px; }
 
 @media (max-width: 840px) {

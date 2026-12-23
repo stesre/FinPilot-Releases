@@ -8,7 +8,7 @@
   <title>FinPilot for Windows</title>
   <link rel="icon" href="assets/fp.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script src="releases.js" defer></script>
+  <script src="releases.js?v=2" defer></script>
 </head>
 <body>
   <header class="top">
@@ -65,6 +65,10 @@
 
     <section id="screenshots" class="section" aria-labelledby="screenshots-title">
       <h2 id="screenshots-title">Screenshots</h2>
+      <div id="release-screenshots" hidden>
+        <h3 id="release-screenshots-title"></h3>
+        <div id="release-gallery" class="gallery"></div>
+      </div>
       <p class="gallery-note">Captured in FinPilot using demo titles and sample playback metadata.</p>
       <div class="gallery">
         <figure>
@@ -144,6 +148,7 @@
           <time id="published" datetime="2026-12-23">December 23, 2026</time>
         </div>
         <div id="notes">
+          <h4>What's new?</h4>
           <ul>
             <li><strong>Live Search.</strong> Results update as you type, with type, genre, year, and unwatched filters. Use RB for results and LB for the on-screen keyboard. Going back from a title restores your place.</li>
             <li><strong>Queue while watching.</strong> Keep browsing and edit what plays next while MPV runs. The controller follows whichever window is in front.</li>
