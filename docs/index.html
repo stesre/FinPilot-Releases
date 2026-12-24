@@ -6,7 +6,7 @@
   <meta name="description" content="FinPilot is a lightweight native Windows client for Jellyfin with gamepad navigation, an adaptable layout, and bundled MPV.">
   <meta name="theme-color" content="#0d1512">
   <title>FinPilot for Windows</title>
-  <link rel="icon" href="assets/fp.png" type="image/png">
+  <link rel="icon" href="assets/fp.png?v=0.4.6" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script src="releases.js?v=2" defer></script>
 </head>
@@ -14,7 +14,7 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="./">
-        <img src="assets/fp.png" width="36" height="36" alt="">
+        <img src="assets/fp.png?v=0.4.6" width="36" height="36" alt="">
         FinPilot
       </a>
       <nav aria-label="On this page">
@@ -30,17 +30,17 @@
       <div class="intro">
         <h1 id="title">Your Jellyfin library <span>on Windows.</span></h1>
         <p>FinPilot is a lightweight native alternative to Jellyfin Web for Windows. Browse your library, resume a title or control MPV with a gamepad. The layout adapts from compact windows to fullscreen.</p>
-        <a class="download" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/latest">
+        <a class="download" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.6/FinPilot-Windows-v0.4.6-x64.zip">
           <span class="download-icon" aria-hidden="true"></span>
           Download for Windows
         </a>
-        <p class="file-info" id="file-info">Windows x64 · ZIP</p>
+        <p class="file-info" id="file-info">v0.4.6 · Windows x64 · ZIP · 79 MB</p>
         <p class="install">Extract the ZIP and run <code>FinPilot.exe</code>.</p>
       </div>
       <figure class="hero-shot">
-        <a href="assets/library.png?v=0.4.0">
-          <img src="assets/library.png?v=0.4.0" width="1280" height="800" fetchpriority="high"
-               alt="FinPilot Home with navigation and window controls in one header and controller focus on Watch Trailer">
+        <a href="assets/library.png?v=0.4.6">
+          <img src="assets/library.png?v=0.4.6" width="1280" height="800" fetchpriority="high"
+               alt="FinPilot Home with the library sidebar, The Long Horizon and the Continue watching row">
         </a>
       </figure>
     </section>
@@ -72,67 +72,88 @@
       <p class="gallery-note">Captured in FinPilot using demo titles and sample playback metadata.</p>
       <div class="gallery">
         <figure>
-          <a href="assets/search-v040.png">
-            <img src="assets/search-v040.png" width="1280" height="800" loading="lazy"
-                 alt="Live Search showing results for Signal Lost with Episodes selected and the gamepad keyboard alongside the results">
+          <a href="assets/search.png?v=0.4.6">
+            <img src="assets/search.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Search your library with Recently Added, title filters and Genres above a three-column grid">
           </a>
-          <figcaption>Live Search with filters and gamepad navigation</figcaption>
+          <figcaption>Browse Recently Added or filter by genre</figcaption>
         </figure>
         <figure>
-          <a href="assets/queue-v040.png">
-            <img src="assets/queue-v040.png" width="1280" height="800" loading="lazy"
-                 alt="FinPilot Queue with two titles ready to play and a Return to player action">
+          <a href="assets/movies.png?v=0.4.6">
+            <img src="assets/movies.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Movies library with six titles and the count beside the library name">
+          </a>
+          <figcaption>See the full title count when you open a library</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/episodes-search.png?v=0.4.6">
+            <img src="assets/episodes-search.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Search results for Signal Lost with the Episodes filter selected">
+          </a>
+          <figcaption>Find individual episodes by series name</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/library-stats.png?v=0.4.6">
+            <img src="assets/library-stats.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Library stats for Movies and TV Shows in the offline demo">
+          </a>
+          <figcaption>Compare counts across your libraries</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/profile-chooser.png?v=0.4.6">
+            <img src="assets/profile-chooser.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Profile chooser with Avery, Sam, Leila and Add account">
+          </a>
+          <figcaption>Switch profiles and restore personal appearance settings</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/queue.png?v=0.4.6">
+            <img src="assets/queue.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Two queued titles with controls to reorder them or return to the player">
           </a>
           <figcaption>Manage the queue while playback continues</figcaption>
         </figure>
         <figure>
-          <a href="assets/profile-chooser.png">
-            <img src="assets/profile-chooser.png" width="1280" height="800" loading="lazy"
-                 alt="Centered profile chooser showing three sample accounts and an Add account card">
+          <a href="assets/episodes.png?v=0.4.6">
+            <img src="assets/episodes.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Signal Lost episode details with season buttons and a watched indicator">
           </a>
-          <figcaption>Switch Jellyfin profiles from the account menu</figcaption>
+          <figcaption>Browse seasons and check watch status</figcaption>
         </figure>
         <figure>
-          <a href="assets/episodes.png?v=0.4.0">
-            <img src="assets/episodes.png?v=0.4.0" width="1280" height="800" loading="lazy"
-                 alt="Episode details with the green Resume button outlined in white, a progress bar, and a watched checkmark on the previous episode">
+          <a href="assets/continue-watching.png?v=0.4.6">
+            <img src="assets/continue-watching.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Continue watching actions for Lost Frequency with Play, View episodes and Remove from row">
           </a>
-          <figcaption>Controller focus, resume progress, and watched status</figcaption>
+          <figcaption>Manage Continue watching</figcaption>
         </figure>
         <figure>
-          <a href="assets/continue-watching.png?v=0.4.0">
-            <img src="assets/continue-watching.png?v=0.4.0" width="1280" height="800" loading="lazy"
-                 alt="Continue Watching quick actions with Resume at 18:00 in green and outlined Start over, View episodes, and Remove from row buttons">
-          </a>
-          <figcaption>Resume or manage Continue Watching</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/play-version.png">
-            <img src="assets/play-version.png" width="1280" height="800" loading="lazy"
-                 alt="Film version picker with a 4K director’s cut and 1080p and 720p theatrical cuts">
+          <a href="assets/play-version.png?v=0.4.6">
+            <img src="assets/play-version.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="The Long Horizon with a choice of 4K, 1080p and 720p versions">
           </a>
           <figcaption>Choose a resolution or cut</figcaption>
         </figure>
         <figure>
-          <a href="assets/skip-segments.png">
-            <img src="assets/skip-segments.png" width="1280" height="800" loading="lazy"
-                 alt="Skip settings with intros set to Auto-skip, recaps and credits set to Ask, and previews and commercials set to Off">
+          <a href="assets/skip-segments.png?v=0.4.6">
+            <img src="assets/skip-segments.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="Skip preferences for intros, recaps, credits, previews and commercials">
           </a>
           <figcaption>Set skip preferences for each segment</figcaption>
         </figure>
         <figure>
           <a href="assets/player-episodes.png">
             <img src="assets/player-episodes.png" width="960" height="540" loading="lazy"
-                 alt="MPV episode browser over the video with season navigation and watched and now playing indicators">
+                 alt="MPV episode browser with season navigation and playback indicators">
           </a>
           <figcaption>Browse seasons during playback</figcaption>
         </figure>
         <figure>
-          <a href="assets/settings.png?v=0.4.0">
-            <img src="assets/settings.png?v=0.4.0" width="1280" height="800" loading="lazy"
-                 alt="FinPilot v0.4.0 settings with controls for appearance, gamepad, playback, and updates">
+          <a href="assets/settings.png?v=0.4.6">
+            <img src="assets/settings.png?v=0.4.6" width="1280" height="800" loading="lazy"
+                 alt="FinPilot v0.4.6 settings for appearance, playback, library stats and software updates">
           </a>
-          <figcaption>Appearance, gamepad and playback settings</figcaption>
+          <figcaption>Find Library stats under Server</figcaption>
         </figure>
       </div>
     </section>
@@ -144,20 +165,24 @@
       </div>
       <article class="notes">
         <div class="version">
-          <h3 id="version">v0.4.0</h3>
-          <time id="published" datetime="2026-12-23">December 23, 2026</time>
+          <h3 id="version">v0.4.6</h3>
+          <time id="published" datetime="2026-12-24">December 24, 2026</time>
         </div>
         <div id="notes">
           <h4>What's new?</h4>
           <ul>
-            <li><strong>Live Search.</strong> Results update as you type, with type, genre, year, and unwatched filters. Use RB for results and LB for the on-screen keyboard. Going back from a title restores your place.</li>
-            <li><strong>Queue while watching.</strong> Keep browsing and edit what plays next while MPV runs. The controller follows whichever window is in front.</li>
-            <li><strong>Unified window header.</strong> Navigation, the account menu, and window controls share one themed header. Drag empty space to move the window or double-click it to maximize or restore.</li>
-            <li><strong>Account dropdown and profile chooser.</strong> Open Refresh, updates, and account actions from the dropdown, or select Change user for the centered chooser.</li>
-            <li><strong>Softer MPV controls.</strong> A lighter, smoothly blurred fade makes the controls readable over video.</li>
+            <li><strong>Library counts.</strong> See the full title count beside a library name as soon as the first page loads. If Jellyfin omits the total, a count like 18+ means 18 titles are loaded and more are available.</li>
+            <li><strong>Library stats.</strong> Open Settings → Server → Library stats to compare counts across your profile’s libraries and refresh them in one place.</li>
+            <li><strong>Show more.</strong> Load more titles in library and cast grids without leaving the page. The grid keeps your place when you resize the window.</li>
+            <li><strong>Search by genre.</strong> Choose Genres alongside Movies, TV shows, and Episodes. Open More for the on-screen keyboard, recent searches, and extra filters.</li>
+            <li><strong>Recently Added in Search.</strong> Browse new movies and TV shows in a landscape grid before you type. Clear your search to return to the grid.</li>
+          </ul>
+          <h4>Fixes</h4>
+          <ul>
+            <li>Windows now looks inside library subfolders and applies the same title filters as the TV app. This fixes missing titles and low counts in libraries such as Kids.</li>
           </ul>
         </div>
-        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.4.0">View on GitHub <span aria-hidden="true">↗</span></a>
+        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.4.6">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
     </section>
   </main>
