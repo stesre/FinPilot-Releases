@@ -1,0 +1,114 @@
+name: Windows installer
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published Windows tag to package (for example v0.4.6)
+        required: true
+        type: string
+  # Bootstrap the latest published ZIP when installer support is added.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-installer.yml'
+      - 'installer/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    outputs:
+      tag: ${{ steps.source.outputs.tag }}
+      digest: ${{ steps.source.outputs.digest }}
+      setup: ${{ steps.compile.outputs.setup }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the published portable package
+        id: source
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases"
+          if (!$env:TAG) {
+              $release = Invoke-RestMethod "$api/latest"
+          } else {
+              $release = Invoke-RestMethod "$api/tags/$([uri]::EscapeDataString($env:TAG))"
+          }
+          $tag = $release.tag_name
+          if ($release.draft -or $tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$') { throw 'Invalid release.' }
+          $name = "FinPilot-Windows-$tag-x64"
+          if ($release.assets.name -contains "$name-Setup.exe") {
+              Write-Host "Installer already published for $tag."
+              return
+          }
+          $zip = $release.assets | Where-Object name -CEQ "$name.zip"
+          if ($zip.state -ne 'uploaded' -or $zip.digest -cnotmatch '^sha256:[0-9a-f]{64}$') { throw 'Missing verified runtime ZIP.' }
+          Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/$name.zip" -OutFile "$name.zip"
+          if ("sha256:$((Get-FileHash "$name.zip").Hash.ToLowerInvariant())" -cne $zip.digest) { throw 'ZIP checksum mismatch.' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "digest=$($zip.digest)" >> $env:GITHUB_OUTPUT
+      - name: Build, install, test and uninstall
+        id: compile
+        if: steps.source.outputs.tag != ''
+        shell: pwsh
+        env:
+          TAG: ${{ steps.source.outputs.tag }}
+        run: |
+          $tool = "$env:RUNNER_TEMP\innosetup.exe"
+          Invoke-WebRequest https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe -OutFile $tool
+          if ((Get-FileHash $tool).Hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') { throw 'Inno Setup checksum mismatch.' }
+          $compiler = "$env:RUNNER_TEMP\InnoSetup"
+          $install = Start-Process $tool -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',"/DIR=`"$compiler`"" -Wait -PassThru
+          if ($install.ExitCode) { throw 'Inno Setup installation failed.' }
+          $name = "FinPilot-Windows-$env:TAG-x64"
+          ./installer/Build.ps1 -Tag $env:TAG -Archive "$name.zip" -Compiler "$compiler\ISCC.exe" -OutputDirectory dist -TestInstall
+          "setup=sha256:$((Get-FileHash "dist/$name-Setup.exe").Hash.ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.compile.outputs.setup != ''
+        with:
+          name: installer
+          path: dist/*-Setup.exe
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: build
+    if: needs.build.outputs.setup != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: installer
+      - name: Attach Setup to the existing release and verify both assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          ZIP_DIGEST: ${{ needs.build.outputs.digest }}
+          SETUP_DIGEST: ${{ needs.build.outputs.setup }}
+        run: |
+          set -euo pipefail
+          name="FinPilot-Windows-$TAG-x64"
+          setup="$name-Setup.exe"
+          assets() { gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[] | select(.state=="uploaded") | [.name,.digest] | join(" ")'; }
+          test "sha256:$(sha256sum "$setup" | cut -d' ' -f1)" = "$SETUP_DIGEST"
+          assets | grep -Fx "$name.zip $ZIP_DIGEST"
+          gh release upload "$TAG" "$setup" --repo "$GITHUB_REPOSITORY"
+          assets | grep -Fx "$setup $SETUP_DIGEST"
+          assets | grep -Fx "$name.zip $ZIP_DIGEST"
