@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0d1512">
   <title>FinPilot for Windows</title>
   <link rel="icon" href="assets/fp.png?v=0.4.6" type="image/png">
-  <link rel="stylesheet" href="style.css">
-  <script src="releases.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="releases.js?v=3" defer></script>
 </head>
 <body>
   <header class="top">
@@ -30,12 +30,15 @@
       <div class="intro">
         <h1 id="title">Your Jellyfin library <span>on Windows.</span></h1>
         <p>FinPilot is a lightweight native alternative to Jellyfin Web for Windows. Browse your library, resume a title or control MPV with a gamepad. The layout adapts from compact windows to fullscreen.</p>
-        <a class="download" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.6/FinPilot-Windows-v0.4.6-x64.zip">
-          <span class="download-icon" aria-hidden="true"></span>
-          Download for Windows
-        </a>
-        <p class="file-info" id="file-info">v0.4.6 · Windows x64 · ZIP · 79 MB</p>
-        <p class="install">Extract the ZIP and run <code>FinPilot.exe</code>.</p>
+        <div class="downloads">
+          <a class="download" id="installer" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.6/FinPilot-Windows-v0.4.6-x64-Setup.exe">
+            <span class="download-icon" aria-hidden="true"></span>
+            Windows installer
+          </a>
+          <a class="download portable" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.6/FinPilot-Windows-v0.4.6-x64.zip">Portable ZIP</a>
+        </div>
+        <p class="file-info" id="file-info">v0.4.6 · Windows x64 · MPV included</p>
+        <p class="install" id="instructions">Run Setup to install FinPilot for your account, or extract the portable ZIP and launch <code>FinPilot.exe</code>.</p>
       </div>
       <figure class="hero-shot">
         <a href="assets/library.png?v=0.4.6">

@@ -90,11 +90,18 @@ fetch("https://api.github.com/repos/stesre/FinPilot-Releases/releases/latest", {
     const difference = parts.findIndex((part, index) => part !== baseline[index]);
     if (difference >= 0 && parts[difference] < baseline[difference]) return;
 
+    const installer = document.getElementById("installer");
+    const setupName = `FinPilot-Windows-${tag}-x64-Setup.exe`;
+    const setupURL = `${repository}/releases/download/${tag}/${setupName}`;
+    const setup = assets.find(item => item.name === setupName && item.state === "uploaded" &&
+      item.size > 0 && item.browser_download_url === setupURL);
+    installer.hidden = !setup;
+    if (setup) installer.href = setupURL;
+    if (!setup) document.getElementById("instructions").textContent = "Extract the portable ZIP and run FinPilot.exe.";
     download.href = href;
     version.textContent = tag;
     document.getElementById("release-link").href = `${repository}/releases/tag/${tag}`;
-    const size = asset.size > 0 ? ` · ${Math.round(asset.size / 1000000)} MB` : "";
-    document.getElementById("file-info").textContent = `${tag} · Windows x64 · ZIP${size}`;
+    document.getElementById("file-info").textContent = `${tag} · Windows x64 · MPV included`;
     const date = new Date(release.published_at || "");
     if (!Number.isNaN(date.getTime())) {
       const time = document.getElementById("published");
@@ -108,5 +115,5 @@ fetch("https://api.github.com/repos/stesre/FinPilot-Releases/releases/latest", {
     renderScreenshots(tag, assets);
   })
   .catch(() => {
-    // The HTML links to the latest release if the API is unavailable.
+    // Keep the verified downloads from the static page when GitHub is unavailable.
   });

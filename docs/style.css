@@ -66,6 +66,10 @@ h1 span { display: block; color: var(--accent); }
   text-decoration: none;
 }
 .download:hover { background: #a1f5c8; text-decoration: none; }
+.downloads { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.download[hidden] { display: none; }
+.download.portable { background: transparent; color: var(--accent); border-color: var(--accent); }
+.download.portable:hover { background: var(--accent); color: var(--bg); }
 .download-icon {
   width: 15px;
   height: 16px;
