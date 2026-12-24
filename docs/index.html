@@ -31,13 +31,13 @@
         <h1 id="title">Your Jellyfin library <span>on Windows.</span></h1>
         <p>FinPilot is a lightweight native alternative to Jellyfin Web for Windows. Browse your library, resume a title or control MPV with a gamepad. The layout adapts from compact windows to fullscreen.</p>
         <div class="downloads">
-          <a class="download" id="installer" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.6/FinPilot-Windows-v0.4.6-x64-Setup.exe">
+          <a class="download" id="installer" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.7/FinPilot-Windows-v0.4.7-x64-Setup.exe">
             <span class="download-icon" aria-hidden="true"></span>
             Windows installer
           </a>
-          <a class="download portable" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.6/FinPilot-Windows-v0.4.6-x64.zip">Portable ZIP</a>
+          <a class="download portable" id="download" href="https://github.com/stesre/FinPilot-Releases/releases/download/v0.4.7/FinPilot-Windows-v0.4.7-x64.zip">Portable ZIP</a>
         </div>
-        <p class="file-info" id="file-info">v0.4.6 · Windows x64 · MPV included</p>
+        <p class="file-info" id="file-info">v0.4.7 · Windows x64 · MPV included</p>
         <p class="install" id="instructions">Run Setup to install FinPilot for your account, or extract the portable ZIP and launch <code>FinPilot.exe</code>.</p>
       </div>
       <figure class="hero-shot">
@@ -168,24 +168,20 @@
       </div>
       <article class="notes">
         <div class="version">
-          <h3 id="version">v0.4.6</h3>
+          <h3 id="version">v0.4.7</h3>
           <time id="published" datetime="2026-12-24">December 24, 2026</time>
         </div>
         <div id="notes">
           <h4>What's new?</h4>
           <ul>
-            <li><strong>Library counts.</strong> See the full title count beside a library name as soon as the first page loads. If Jellyfin omits the total, a count like 18+ means 18 titles are loaded and more are available.</li>
-            <li><strong>Library stats.</strong> Open Settings → Server → Library stats to compare counts across your profile’s libraries and refresh them in one place.</li>
-            <li><strong>Show more.</strong> Load more titles in library and cast grids without leaving the page. The grid keeps your place when you resize the window.</li>
-            <li><strong>Search by genre.</strong> Choose Genres alongside Movies, TV shows, and Episodes. Open More for the on-screen keyboard, recent searches, and extra filters.</li>
-            <li><strong>Recently Added in Search.</strong> Browse new movies and TV shows in a landscape grid before you type. Clear your search to return to the grid.</li>
+            <li><strong>Playback diagnostics.</strong> FinPilot records the playback position, buffer status, and error category in <code>%LOCALAPPDATA%\FinPilot\playback.log</code> without saving stream URLs or access tokens.</li>
           </ul>
           <h4>Fixes</h4>
           <ul>
-            <li>Windows now looks inside library subfolders and applies the same title filters as the TV app. This fixes missing titles and low counts in libraries such as Kids.</li>
+            <li>If MPV reports that a stream ended early, FinPilot now tries once to reconnect to the same version at your last playback position. If that fails, you can still choose Retry.</li>
           </ul>
         </div>
-        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.4.6">View on GitHub <span aria-hidden="true">↗</span></a>
+        <a id="release-link" href="https://github.com/stesre/FinPilot-Releases/releases/tag/v0.4.7">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
     </section>
   </main>
