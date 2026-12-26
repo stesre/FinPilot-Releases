@@ -49,6 +49,7 @@ function renderScreenshots(tag, assets) {
     asset.browser_download_url === `${repository}/releases/download/${tag}/${asset.name}`
   ).sort((first, second) => first.name.localeCompare(second.name));
   if (!screenshots.length) return;
+  gallery.replaceChildren();
 
   for (const asset of screenshots) {
     const label = asset.name.slice("screenshot-01-".length, -4).replace(/-/g, " ");
