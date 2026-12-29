@@ -113,3 +113,21 @@ jobs:
           gh release upload "$TAG" "$setup" --repo "$GITHUB_REPOSITORY"
           assets | grep -Fx "$setup $SETUP_DIGEST"
           assets | grep -Fx "$name.zip $ZIP_DIGEST"
+
+  cleanup:
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Remove temporary build files after verified publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          gh api "$api/runs/$GITHUB_RUN_ID/artifacts" --paginate \
+            --jq '.artifacts[] | select(.name == "installer") | .id' |
+          while read -r id; do
+            gh api --method DELETE "$api/artifacts/$id"
+          done
